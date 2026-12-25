@@ -1,13 +1,9 @@
 ARCHS = arm64 arm64e
 INSTALL_TARGET_PROCESSES = SpringBoard
-
-# Xcode16 for rootless builds
-ifeq ($(THEOS_PACKAGE_SCHEME),rootless)
-export PREFIX = $(THEOS)/toolchain/Xcode16.xctoolchain/usr/bin/
-TARGET = iphone:clang:14.5:14.0
-else
-export PREFIX = $(THEOS)/toolchain/Xcode11.xctoolchain/usr/bin/
 TARGET = iphone:clang:14.5:12.0
+
+ifneq ($(_THEOS_PLATFORM),Darwin)
+export PREFIX = $(THEOS)/toolchain/Xcode$(if $(THEOS_PACKAGE_SCHEME),11,16).xctoolchain/usr/bin/
 endif
 
 include $(THEOS)/makefiles/common.mk
